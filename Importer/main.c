@@ -10,15 +10,54 @@
         return 1; \
     }
 
+static void printUsage()
+{
+    printf(
+        "GameMYX asset importer.\n"
+        "Usage: Importer [options]\n"
+        "\n"
+        "Options:\n"
+        "  -outpath <dir>     output directory for generated files\n"
+        "  -startbank <n>     first bank to place data into\n"
+        "  -loadimage <file>  load an image (PNG/BMP/JPG/...)\n"
+        "  -area8x8 <x> <y>   sprite area of 8x8 tiles at (x,y)\n"
+        "  -area16x16 <x> <y> sprite area of 16x16 tiles at (x,y)\n"
+        "  -area <x> <y> <w> <h>  sprite area in pixels\n"
+        "  -histogram         build color histogram of current image\n"
+        "  -transparent <rgb> set transparent color (hex, e.g. 0xFF00FF)\n"
+        "  -palette4          build 4-bit image palette\n"
+        "  -outpalette4 <file>  write 4-bit palette\n"
+        "  -outsprite4 <file>  write 4-bit sprite\n"
+        "  -outsprite8 <file>  write 8-bit sprite\n"
+        "  -outbitmap <file>  write 8-bit bitmap\n"
+        "  -loadtsx <file>    load a Tileset XML\n"
+        "  -loadtmx <file>    load a TMX map\n"
+        "  -outmaps <file>    write tilemap list header\n"
+        "  -outtiles4 <file>  write 4-bit tileset\n"
+        "  -loadfnt <file>    load a BMFont file\n"
+        "  -outfontlist <file>  write font list header\n"
+        "  -outsymlist <file> write banked symbols header\n"
+        "  -loadpt3 <file> <symbol>  load a PT3 music module\n"
+        "  -help, -h          show this help\n");
+}
+
 int main(int argc, char** argv)
 {
+    if (argc == 1) {
+        printUsage();
+        return 1;
+    }
+
     atexit(unloadImage);
     atexit(unloadTilesets);
     atexit(unloadTilemap);
     atexit(unloadOutputs);
 
     for (int i = 1; i < argc; i++) {
-        if (!strcmp(argv[i], "-outpath")) {
+        if (!strcmp(argv[i], "-help") || !strcmp(argv[i], "-h")) {
+            printUsage();
+            return 0;
+        } else if (!strcmp(argv[i], "-outpath")) {
             CHECK_ARG
             strcpy(outputPath, argv[++i]);
         } else if (!strcmp(argv[i], "-startbank")) {

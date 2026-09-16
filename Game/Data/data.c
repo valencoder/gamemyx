@@ -1,3 +1,4 @@
+#define SWORDSMAN_DATA_DEFINE
 #include "data.h"
 #include "Data/ForestMaps.h"
 #include "Data/InsideMaps.h"

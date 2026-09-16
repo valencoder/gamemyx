@@ -1,4 +1,5 @@
-static const byte SwordsmanData[] = {
+#ifdef SWORDSMAN_DATA_DEFINE
+const byte SwordsmanData[] = {
 // left idle
 /*flags=*/ REF_SPRITE | MYX_FLIP_X,
 /*source=*/ DIR_RIGHT,
@@ -97,3 +98,6 @@ static const byte SwordsmanData[] = {
 /*flags=*/ REF_SPRITE,
 /*source=*/ DIR_LEFT,
 };
+#else
+extern const byte SwordsmanData[];
+#endif

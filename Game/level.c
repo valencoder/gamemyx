@@ -1,5 +1,6 @@
 #include "level.h"
 #include "character.h"
+#include "player.h"
 #include "Data/data.h"
 
 void MapObjectHandler(const MapObject* obj)
