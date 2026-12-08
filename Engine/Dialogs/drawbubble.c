@@ -34,7 +34,7 @@ void MYX_DrawBubble(int x, int y, word w, word h)
 
         MYX_DrawLayer2Bitmap(x, curY, BubbleLeft, BUBBLELEFT_BANK);
         MYX_DrawLayer2Bitmap(x + ((bW + 1) << 3), curY,
-            BubbleRight, BUBBLELEFT_BANK);
+            BubbleRight, BUBBLERIGHT_BANK);
        
         for (byte xx = 0; xx < bW; ++xx) {
             MYX_DrawLayer2Bitmap(x + ((xx + 1) << 3), curY,

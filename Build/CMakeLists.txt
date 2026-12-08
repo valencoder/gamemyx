@@ -93,7 +93,7 @@ macro(IMPORTER_TARGET target)
     set(outputs)
 
     foreach(arg ${ARGN})
-        if("${arg}" MATCHES "\\.(bmp|jpg|png|psd|gif|hdr|pic|ppm|pgm|tsx|tmx)$")
+        if("${arg}" MATCHES "\\.(bmp|jpg|png|psd|gif|hdr|pic|ppm|pgm|tsx|tmx|pt3|fnt)$")
             LIST(APPEND inputs "${arg}")
         elseif("${arg}" MATCHES "\\.h$")
             LIST(APPEND outputs "${arg}")
@@ -241,30 +241,27 @@ if(TARGET_SDL2)
     endif()
 endif()
 
-set_source_files_properties("${CMAKE_BINARY_DIR}/DialogAssets/bank6.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank7.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank8.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank9.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank14.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank15.c"
-    PROPERTIES GENERATED TRUE) # FIXME
-#set_source_files_properties("${CMAKE_BINARY_DIR}/Data/bank16.c"
-#    PROPERTIES GENERATED TRUE) # FIXME
+file(GLOB GENERATED_BANK_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_BINARY_DIR}/Data/bank*.c"
+    "${CMAKE_BINARY_DIR}/DialogAssets/bank*.c"
+    )
+if(NOT GENERATED_BANK_SOURCES)
+    set(GENERATED_BANK_SOURCES
+        "${CMAKE_BINARY_DIR}/DialogAssets/bank6.c"
+        "${CMAKE_BINARY_DIR}/Data/bank7.c"
+        "${CMAKE_BINARY_DIR}/Data/bank8.c"
+        "${CMAKE_BINARY_DIR}/Data/bank9.c"
+        "${CMAKE_BINARY_DIR}/Data/bank14.c"
+        "${CMAKE_BINARY_DIR}/Data/bank15.c"
+        )
+endif()
+foreach(_bank_src ${GENERATED_BANK_SOURCES})
+    set_source_files_properties("${_bank_src}" PROPERTIES GENERATED TRUE)
+endforeach()
 
 add_executable(Game WIN32
     ${game_src}
-    "${CMAKE_BINARY_DIR}/DialogAssets/bank6.c"  # FIXME
-    "${CMAKE_BINARY_DIR}/Data/bank7.c"          # FIXME
-    "${CMAKE_BINARY_DIR}/Data/bank8.c"          # FIXME
-    "${CMAKE_BINARY_DIR}/Data/bank9.c"          # FIXME
-    "${CMAKE_BINARY_DIR}/Data/bank14.c"         # FIXME
-    "${CMAKE_BINARY_DIR}/Data/bank15.c"         # FIXME
-    #"${CMAKE_BINARY_DIR}/Data/bank16.c"         # FIXME
+    ${GENERATED_BANK_SOURCES}
     )
 
 add_dependencies(Game Assets)

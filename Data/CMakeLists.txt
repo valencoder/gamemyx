@@ -1,4 +1,3 @@
-
 set(src "${CMAKE_CURRENT_SOURCE_DIR}")
 set(bin "${CMAKE_CURRENT_BINARY_DIR}")
 

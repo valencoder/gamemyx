@@ -145,9 +145,9 @@ void writeOutputFiles()
 
             bank = outputFiles[i].bank;
 
-            for (int i = 0; i < numIncludeFiles; i++) {
-                if (includeFiles[i].bank == bank)
-                    fprintf(f, "#include \"%s\"\n", includeFiles[i].path);
+            for (int j = 0; j < numIncludeFiles; j++) {
+                if (includeFiles[j].bank == bank)
+                    fprintf(f, "#include \"%s\"\n", includeFiles[j].path);
             }
         }
 
