@@ -30,6 +30,9 @@ int MYX_MapHeight;
 
 bool MYX_IsSmallTileBlocking(byte x, byte y)
 {
+    if (x >= MYX_TilemapWidth || y >= MYX_TilemapHeight)
+        return true;
+
     const byte* collisionMap = MYX_CollisionMap;
 
   #ifdef TARGET_ZXNEXT

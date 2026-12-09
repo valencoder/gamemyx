@@ -115,7 +115,7 @@ void Character_Draw(Character* c)
             c->state = CHAR_IDLE;
             AddCollision(c);
             MYX_PutAnimSpriteEx(c->x, c->y,
-                c->walk[c->direction], c->idleFlags[c->direction]);
+                c->walk[c->direction], c->walkFlags[c->direction]);
             break;
         case CHAR_DEAD:
             if (c->timer < DEATH_TIME) {
@@ -132,8 +132,10 @@ void Character_Draw(Character* c)
                     c->meleeAttackFlags[c->direction]);
 
                 if (c->timer > 8 && c->timer < 24) { // FIXME: hardcoded
-                    int x, y;
-                    byte w, h;
+                    int x = c->x;
+                    int y = c->y;
+                    byte w = 0;
+                    byte h = 0;
                     switch (c->direction) {
                         case DIR_LEFT:
                             x = c->x - 8; // FIXME: hardcoded
@@ -159,9 +161,12 @@ void Character_Draw(Character* c)
                             w = 16;
                             h = 8;
                             break;
+                        default:
+                            break;
                     }
 
-                    MYX_AddCollision(x, y, w, h, c->attackTag);
+                    if (w != 0 && h != 0)
+                        MYX_AddCollision(x, y, w, h, c->attackTag);
                 }
 
                 ++(c->timer);
@@ -183,6 +188,28 @@ void Character_Kill(Character* c)
     c->timer = 0;
 }
 
+static bool TryMove(Character* c, int dx, int dy)
+{
+    int nx = c->x + dx;
+    int ny = c->y + dy;
+
+    if (!MYX_CollidesWithMap16x16(nx, ny)) {
+        c->x = nx;
+        c->y = ny;
+        return true;
+    }
+
+    if (dx != 0) {
+        if (!MYX_CollidesWithMap16x16(nx, c->y - 1)) { c->x = nx; c->y = c->y - 1; return true; }
+        if (!MYX_CollidesWithMap16x16(nx, c->y + 1)) { c->x = nx; c->y = c->y + 1; return true; }
+    } else if (dy != 0) {
+        if (!MYX_CollidesWithMap16x16(c->x - 1, ny)) { c->x = c->x - 1; c->y = ny; return true; }
+        if (!MYX_CollidesWithMap16x16(c->x + 1, ny)) { c->x = c->x + 1; c->y = ny; return true; }
+    }
+
+    return false;
+}
+
 bool Character_MoveLeft(Character* c)
 {
     if (c->state == CHAR_DEAD || c->state == CHAR_MELEE_ATTACK)
@@ -191,12 +218,8 @@ bool Character_MoveLeft(Character* c)
     c->state = CHAR_WALK;
     c->direction = DIR_LEFT;
 
-    if (c->x > 0) {
-        --(c->x);
-        if (!MYX_CollidesWithMap16x16(c->x, c->y))
-            return true;
-        ++(c->x);
-    }
+    if (c->x > 0)
+        return TryMove(c, -1, 0);
 
     return false;
 }
@@ -209,12 +232,8 @@ bool Character_MoveRight(Character* c)
     c->state = CHAR_WALK;
     c->direction = DIR_RIGHT;
 
-    if (c->x < MYX_MapWidth-16) {
-        ++(c->x);
-        if (!MYX_CollidesWithMap16x16(c->x, c->y))
-            return true;
-        --(c->x);
-    }
+    if (c->x < MYX_MapWidth - 16)
+        return TryMove(c, 1, 0);
 
     return false;
 }
@@ -227,12 +246,8 @@ bool Character_MoveUp(Character* c)
     c->state = CHAR_WALK;
     c->direction = DIR_UP;
 
-    if (c->y > 0) {
-        --(c->y);
-        if (!MYX_CollidesWithMap16x16(c->x, c->y))
-            return true;
-        ++(c->y);
-    }
+    if (c->y > 0)
+        return TryMove(c, 0, -1);
 
     return false;
 }
@@ -245,12 +260,8 @@ bool Character_MoveDown(Character* c)
     c->state = CHAR_WALK;
     c->direction = DIR_DOWN;
 
-    if (c->y < MYX_MapHeight-16) {
-        ++(c->y);
-        if (!MYX_CollidesWithMap16x16(c->x, c->y))
-            return true;
-        --(c->y);
-    }
+    if (c->y < MYX_MapHeight - 16)
+        return TryMove(c, 0, 1);
 
     return false;
 }
