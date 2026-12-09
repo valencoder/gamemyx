@@ -64,9 +64,11 @@ bool decodeFunc(Func *func, const char* value)
         return *func = FUNC_ENEMY8, true;
     else if (!strcmp(value, "enemy9"))
         return *func = FUNC_ENEMY9, true;
-    else if (!strcmp(value, "npc1"))
+    else if (!strcmp(value, "npc") || !strcmp(value, "FUNC_NPC"))
         return *func = FUNC_NPC1, true;
-    else if (!strcmp(value, "npc2"))
+    else if (!strcmp(value, "FUNC_NPC1") || !strcmp(value, "npc1"))
+        return *func = FUNC_NPC1, true;
+    else if (!strcmp(value, "FUNC_NPC2") || !strcmp(value, "npc2"))
         return *func = FUNC_NPC2, true;
     else if (!strcmp(value, "npc3"))
         return *func = FUNC_NPC3, true;

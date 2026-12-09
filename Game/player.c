@@ -9,6 +9,8 @@ void GAME_InitPlayer(int px, int py)
 {
     Character_Init(&player, px, py, TAG_PLAYER, SwordsmanData);
     player.attackTag = TAG_PLAYER_ATTACK;
+    playerCurLives = 1;
+    playerInvincible = 0;
 }
 
 void GAME_UpdatePlayer(void)

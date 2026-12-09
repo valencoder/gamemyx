@@ -5,6 +5,7 @@
 
 void MapObjectHandler(const MapObject* obj)
 {
+    (void)obj;
     /*
     ASSERT(enemyCount < MAX_ENEMIES);
 

@@ -13,8 +13,8 @@ void GameMain()
     GAME_LoadData();
 
     /* load first game level */
-    GAME_LoadLevel(&map_New_Year_Home_tmx);
     MYX_LoadTileset(InsideTileset, INSIDETILESET_BANK);
+    GAME_LoadLevel(&map_New_Year_Home_tmx);
 
     for (;;) {
         GAME_RunLevel();
