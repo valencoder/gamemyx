@@ -39,11 +39,12 @@
 
 ## Gameplay / Current Content
 - Sample: "New Year" game.
-- Maps: New_Year_Home.tmx, New_Year_Forest.tmx (Tiled), with tilesets/fonts/music/heart UI assets.
-- Player character: swordsman animation set (SwordsmanData), 4-direction movement, attack, death state, lives/hearts HUD.
+- Maps: `New_Year_Home.tmx`, `New_Year_Forest.tmx` (Tiled), with tilesets/fonts/music/heart UI assets.
+- Player character: swordsman animation set (`SwordsmanData`), 4-direction movement, attack, death state, lives/hearts HUD.
 - Controls (ZX Next): Q/A up/down, O/P left/right, Space action (per input mapping).
 - Collisions: map tile blocking + rectangle collision callbacks/tags; player movement uses small-step wall sliding.
 - Systems present: dialogs bubbles/speakers, quests, inventory, music playback, asserts.
+- Tile/background rendering is static (no tile animation system in engine).
 
 ## Constraints / Non-Goals (current)
 - No dynamic heap/stdio heap configured.

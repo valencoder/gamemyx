@@ -1,4 +1,4 @@
-﻿# plan.md
+# plan.md
 
 ## Goal
 Maintain a stable ZX Spectrum Next build of GameMYX and incrementally evolve the sample game/engine without breaking the fixed z88dk 20210207 toolchain.
@@ -38,7 +38,7 @@ pc alias so TMX objects are not dropped.
 
 ### 5. Polish / tech debt (lower priority)
 - [ ] Implement half-tile/sloped collision behavior where intended (	odo.txt).
-- [ ] Investigate ZX Next scrolling visual artifacts on real hardware.
+- [ ] Investigate ZX Next scrolling visual artifacts on real hardware (one emulator glitch reported once but not reproducible).
 - [ ] Improve assert screen (visual/font isolation) as noted in 	odo.txt.
 - [ ] Support colored words in dialog bubbles.
 - [ ] Review/fix SDL2-only paths and TODO/FIXME items when touching PC target.
