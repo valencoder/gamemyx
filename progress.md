@@ -1,4 +1,4 @@
-﻿# progress.md
+# progress.md
 
 ## Current Status
 - Project builds for ZX Spectrum Next with bundled z88dk toolchain.
@@ -29,6 +29,10 @@ pc/FUNC_NPC alias (prevents dropped map objects such as NPC markers).
 ## Verified
 - Build passes after fixes.
 - User confirmed in CSpect emulator: movement works with Q/A (up/down) and O/P (left/right).
+
+## Agent Docs
+- Created `spec.md`, `plan.md`, `progress.md`, and `readme_agents.txt`.
+- Rule: after completing any task, update `spec.md`, `plan.md`, and `progress.md` so they stay current.
 
 ## Known Remaining Issues / Gaps
 - Game/level.c MapObjectHandler does not spawn NPC/enemy/item objects yet (TMX objects are parsed but not instantiated into gameplay).

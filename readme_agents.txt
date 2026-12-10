@@ -29,7 +29,7 @@ This file explains the agent-facing .md files in this repository and gives quick
 1. Read spec.md first for constraints (Windows/z88dk 20210207, ZXNext memory/banking rules).
 2. Read plan.md to choose the next task.
 3. Read progress.md to avoid repeating completed work and to see latest verification status.
-4. After changes, update plan.md/progress.md (and spec.md if the project behavior/structure changed).
+4. After completing any task, update `spec.md`, `plan.md`, and `progress.md` so they stay current.
 
 ## Current AI / working context
 - Assistant: opencode (CLI coding agent).

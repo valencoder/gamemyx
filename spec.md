@@ -50,3 +50,6 @@
 - Single active player/entity logic is minimal; map object spawning from TMX is not fully implemented in game code.
 - No automated test suite; correctness is verified by successful build and emulator/manual smoke checks.
 - Keep changes compatible with bundled z88dk 20210207 and SDCC_iy calling/conventions used by engine.
+
+## Agent Workflow
+- `spec.md`, `plan.md`, and `progress.md` must be updated after every completed task to keep project context current.
