@@ -1,4 +1,4 @@
-# progress.md
+﻿# progress.md
 
 ## Current Status
 - Project builds for ZX Spectrum Next with bundled z88dk toolchain.
@@ -25,21 +25,29 @@
 - Fixed TMX object-function parsing:
   - Importer/util.c: accepts case-insensitive unc, optional FUNC_ prefix, and 
 pc/FUNC_NPC alias (prevents dropped map objects such as NPC markers).
+- Implemented minimal gameplay object/flow improvements:
+  - Game/level.c: spawns NPCs (FUNC_NPC1/2) and item pickups (FUNC_ITEM1) from TMX; adds fallback forest pickups when no item objects exist.
+  - Added HUD hearts rendering, pickup collection (life restore), NPC dialog interactions, simple home<->forest exits, win/death loop/reset.
+  - Game/main.c: simplified to load data then run level loop.
+  - Data/New_Year_Home.tmx: normalized NPC func value to FUNC_NPC1.
 
 ## Verified
 - Build passes after fixes.
 - User confirmed in CSpect emulator: movement works with Q/A (up/down) and O/P (left/right).
+- One-off background visual glitch observed once in emulator was not reproducible on next runs; treated as non-issue for now.
+- Build passes after gameplay/object-flow changes (cmd /c build_next.cmd).
 
 ## Agent Docs
-- Created `spec.md`, `plan.md`, `progress.md`, and `readme_agents.txt`.
-- Rule: after completing any task, update `spec.md`, `plan.md`, and `progress.md` so they stay current.
+- Created spec.md, plan.md, progress.md, and eadme_agents.txt.
+- Rule: after completing any task, update spec.md, plan.md, and progress.md so they stay current.
 
 ## Known Remaining Issues / Gaps
-- Game/level.c MapObjectHandler does not spawn NPC/enemy/item objects yet (TMX objects are parsed but not instantiated into gameplay).
-- Movement/collision is improved but not a full half-tile/sliding collision system; edge cases may remain.
-- Some TMX source values still use legacy naming style (FUNC_NPC, FUNC_NPC2) though importer now accepts them.
+- No real enemy/NPC AI or combat encounters yet (NPCs are static/dialog only).
+- Map transitions/win conditions are heuristic (position/lives) rather than authored object markers.
+- Quests/inventory systems are not meaningfully integrated into gameplay.
+- Movement/collision is improved but not a full half-tile/sloped system; edge cases may remain.
 - 	odo.txt items remain: half-tile collisions, real-hardware scroll artifacts, assert-screen improvements, colored dialog words, SDL2 cleanup items.
 - AGENTS.md is currently an untracked local file (left untouched).
 
 ## Suggested Next Task
-- Implement minimal object spawning in Game/level.c (FUNC_PLAYERSTART fallback handling already exists; add NPC/enemy/item creation path) and add a small smoke-test checklist for both maps in CSpect.
+- Add authored TMX transition/goal objects (instead of hardcoded position checks) and wire a minimal quest/inventory interaction in Game/level.c.

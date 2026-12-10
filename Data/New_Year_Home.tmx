@@ -70,7 +70,7 @@
  <objectgroup id="6" name="Object Layer 1">
   <object id="1" x="118.062" y="105.413">
    <properties>
-    <property name="func" value="FUNC_NPC"/>
+    <property name="func" value="FUNC_NPC1"/>
    </properties>
    <point/>
   </object>

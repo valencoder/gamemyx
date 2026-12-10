@@ -1,4 +1,4 @@
-# plan.md
+﻿# plan.md
 
 ## Goal
 Maintain a stable ZX Spectrum Next build of GameMYX and incrementally evolve the sample game/engine without breaking the fixed z88dk 20210207 toolchain.
@@ -21,20 +21,21 @@ Maintain a stable ZX Spectrum Next build of GameMYX and incrementally evolve the
 - [x] Make tile collision checks use actual 10x10 hitbox against overlapped 8x8 tiles.
 - [x] Add player wall-sliding movement fallback.
 - [x] Add runtime guard for collision-rect buffer overflow / invalid tag.
-- [ ] Decide and implement collision behavior outside visible screen (ENABLE_COLLISION_OUTSIDE_SCREEN is currently disabled).
+- [ ] Decide and implement collision behavior outside visible screen (ENABLE_COLLISION_OUTSIDE_SCREEN is currently enabled; review intended behavior).
 
 ### 3. Asset/map data correctness
 - [x] Make importer unc parsing accept FUNC_ prefix / case-insensitive / 
 pc alias so TMX objects are not dropped.
-- [ ] Normalize TMX object property values (FUNC_NPC1 etc.) for clarity/consistency in source maps.
+- [x] Normalize Home TMX NPC property to FUNC_NPC1 for clarity.
 - [ ] Add importer diagnostics summary for dropped/unknown object properties in CI-like build logs.
 
 ### 4. Gameplay completion (medium priority)
 - [x] Initialize player lives/invincibility on spawn.
-- [ ] Implement MapObjectHandler in Game/level.c to spawn NPC/enemy/item objects from TMX.
-- [ ] Implement enemy/NPC behaviors and interactions (currently placeholders).
-- [ ] Hook quest/inventory/dialog triggers to map objects and player actions.
-- [ ] Define level transitions and win/lose flow.
+- [x] Implement minimal MapObjectHandler in Game/level.c to spawn NPC/item objects from TMX (with forest fallback pickups).
+- [x] Add basic interaction loop: NPC dialog, pickup collection (hearts/lives), level exits, win/death flow.
+- [ ] Implement enemy/NPC behaviors and interactions beyond static dialog (no enemies authored yet).
+- [ ] Hook quest/inventory systems into gameplay content (APIs exist, minimal usage now).
+- [ ] Add authored map transition markers/objects instead of position heuristics.
 
 ### 5. Polish / tech debt (lower priority)
 - [ ] Implement half-tile/sloped collision behavior where intended (	odo.txt).
@@ -48,3 +49,4 @@ pc alias so TMX objects are not dropped.
 - Do not mix ZXNext/SDL2 platform code.
 - Do not define non-extern data in headers shared by multiple TUs.
 - When adding assets, verify -startbank, generated bank files, mmap.inc coverage, and 16KB bank usage.
+- After completing any task, update spec.md, plan.md, and progress.md so they stay current.

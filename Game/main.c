@@ -1,10 +1,5 @@
-/*
- * Copyright (c) 2021 DrunkFly Team
- * Licensed under 3-clause BSD license
- */
-#include "engine.h"
-#include "character.h"
-#include "data/data.h"
+﻿#include "engine.h"
+#include "Data/data.h"
 #include "level.h"
 
 void GameMain()
@@ -13,7 +8,6 @@ void GameMain()
     GAME_LoadData();
 
     /* load first game level */
-    MYX_LoadTileset(InsideTileset, INSIDETILESET_BANK);
     GAME_LoadLevel(&map_New_Year_Home_tmx);
 
     for (;;) {

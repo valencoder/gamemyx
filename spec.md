@@ -39,18 +39,20 @@
 
 ## Gameplay / Current Content
 - Sample: "New Year" game.
-- Maps: `New_Year_Home.tmx`, `New_Year_Forest.tmx` (Tiled), with tilesets/fonts/music/heart UI assets.
-- Player character: swordsman animation set (`SwordsmanData`), 4-direction movement, attack, death state, lives/hearts HUD.
+- Maps: New_Year_Home.tmx, New_Year_Forest.tmx (Tiled), with tilesets/fonts/music/heart UI assets.
+- Player character: swordsman animation set (SwordsmanData), 4-direction movement, attack, death state, lives/hearts HUD.
 - Controls (ZX Next): Q/A up/down, O/P left/right, Space action (per input mapping).
 - Collisions: map tile blocking + rectangle collision callbacks/tags; player movement uses small-step wall sliding.
-- Systems present: dialogs bubbles/speakers, quests, inventory, music playback, asserts.
+- Map objects: TMX FUNC_NPC1/FUNC_NPC2 spawn NPC characters; FUNC_ITEM1 spawns pickups (forest also has fallback pickup positions when TMX has no item objects).
+- Interactions: touching NPC shows dialog; pickups restore lives; forest->home and home->forest exits by position; collecting gifts and returning to NPC gives win message; death resets to home.
+- Systems present/used: dialogs bubbles, HUD hearts, collisions, music playback, asserts. Quests/inventory APIs exist but are not central to current flow.
 - Tile/background rendering is static (no tile animation system in engine).
 
 ## Constraints / Non-Goals (current)
 - No dynamic heap/stdio heap configured.
-- Single active player/entity logic is minimal; map object spawning from TMX is not fully implemented in game code.
+- Single player + simple NPC/pickup objects; no full enemy AI/combat encounter logic authored in maps.
 - No automated test suite; correctness is verified by successful build and emulator/manual smoke checks.
 - Keep changes compatible with bundled z88dk 20210207 and SDCC_iy calling/conventions used by engine.
 
 ## Agent Workflow
-- `spec.md`, `plan.md`, and `progress.md` must be updated after every completed task to keep project context current.
+- spec.md, plan.md, and progress.md must be updated after every completed task to keep project context current.
