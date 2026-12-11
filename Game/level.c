@@ -6,7 +6,10 @@
 
 #define MAX_COGS 4
 
-static Character npcs[MAX_NPCS];
+static Character enemies[MAX_ENEMIES];
+static byte enemyCount;
+static byte npcX[MAX_NPCS];
+static byte npcY[MAX_NPCS];
 static byte npcCount;
 static byte cogPresent[MAX_COGS];
 static byte cogX[MAX_COGS];
@@ -44,6 +47,11 @@ static void OnPlayerCollision(byte tag)
         touchedNpc = (byte)(tag - TAG_NPC + 1);
         return;
     }
+
+    if (tag >= TAG_ENEMY && tag < TAG_ENEMY + MAX_ENEMIES) {
+        GAME_DamagePlayer(1);
+        return;
+    }
 }
 
 void MapObjectHandler(const MapObject* obj)
@@ -52,8 +60,8 @@ void MapObjectHandler(const MapObject* obj)
         case FUNC_NPC1:
         case FUNC_NPC2:
             if (npcCount < MAX_NPCS) {
-                Character_Init(&npcs[npcCount], obj->x, obj->y, (byte)(TAG_NPC + npcCount), SwordsmanData);
-                npcs[npcCount].direction = obj->dir;
+                npcX[npcCount] = (byte)obj->x;
+                npcY[npcCount] = (byte)obj->y;
                 npcCount++;
             }
             break;
@@ -67,6 +75,14 @@ void MapObjectHandler(const MapObject* obj)
             }
             break;
 
+        case FUNC_ENEMY1:
+            if (enemyCount < MAX_ENEMIES) {
+                Character_Init(&enemies[enemyCount], obj->x, obj->y, (byte)(TAG_ENEMY + enemyCount), SwordsmanData);
+                enemies[enemyCount].direction = obj->dir;
+                enemyCount++;
+            }
+            break;
+
         default:
             break;
     }
@@ -74,6 +90,7 @@ void MapObjectHandler(const MapObject* obj)
 
 static void LoadLevelInternal(const MapInfo* map)
 {
+    enemyCount = 0;
     npcCount = 0;
     cogCount = 0;
     exitToForest = 0;
@@ -98,15 +115,24 @@ static void LoadLevelInternal(const MapInfo* map)
     MYX_LoadMap(map, &MapObjectHandler);
 
     if (cogCount == 0 && map == &map_New_Year_Forest_tmx) {
-        cogPresent[0]=1; cogX[0]=56;  cogY[0]=56;  cogCount++;
-        cogPresent[1]=1; cogX[1]=200; cogY[1]=72;  cogCount++;
-        cogPresent[2]=1; cogX[2]=88;  cogY[2]=180; cogCount++;
+        cogPresent[0]=1; cogX[0]=200; cogY[0]=72;  cogCount++;
     }
 
     {
         int px = MYX_PlayerX * MYX_TILE_WIDTH;
         int py = MYX_PlayerY * MYX_TILE_HEIGHT;
         GAME_InitPlayer(px, py);
+
+        /* test enemy near player for easy verification */
+        if (enemyCount == 0) {
+            int ex = px + 48;
+            int ey = py;
+            if (ex > MYX_MapWidth - 20) ex = px - 48;
+            if (ex < 0) ex = 8;
+            Character_Init(&enemies[enemyCount], ex, ey, (byte)(TAG_ENEMY + enemyCount), SwordsmanData);
+            enemies[enemyCount].direction = DIR_LEFT;
+            enemyCount++;
+        }
     }
 }
 
@@ -127,7 +153,12 @@ static void DrawLevelObjects(void)
     }
 
     for (i = 0; i < npcCount; i++) {
-        Character_Draw(&npcs[i]);
+        MYX_AddCollision(npcX[i], npcY[i], 16, 16, (byte)(TAG_NPC + i));
+    }
+
+    for (i = 0; i < enemyCount; i++) {
+        Character_Draw(&enemies[i]);
+        Character_ForwardBackwardMove(&enemies[i]);
     }
 }
 
@@ -153,15 +184,15 @@ static void HandleNpcTouch(void)
         return;
 
     if (currentMap == &map_New_Year_Home_tmx) {
-        MYX_DrawDialogBubble(npcs[i].x, npcs[i].y, 16,
+        MYX_DrawDialogBubble(npcX[i], npcY[i], 16,
             "Happy New Year!\nTake gifts in forest.");
     } else {
         if (playerCurLives >= 4) {
-            MYX_DrawDialogBubble(npcs[i].x, npcs[i].y, 16,
+            MYX_DrawDialogBubble(npcX[i], npcY[i], 16,
                 "You found all gifts!\nYou win!");
             levelWon = 1;
         } else {
-            MYX_DrawDialogBubble(npcs[i].x, npcs[i].y, 16,
+            MYX_DrawDialogBubble(npcX[i], npcY[i], 16,
                 "Find hearts in forest.\nThen come back.");
         }
     }

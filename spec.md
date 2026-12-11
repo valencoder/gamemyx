@@ -43,8 +43,8 @@
 - Player character: swordsman animation set (SwordsmanData), 4-direction movement, attack, death state, lives/hearts HUD.
 - Controls (ZX Next): Q/A up/down, O/P left/right, Space action (per input mapping).
 - Collisions: map tile blocking + rectangle collision callbacks/tags; player movement uses small-step wall sliding.
-- Map objects: TMX FUNC_NPC1/FUNC_NPC2 spawn NPC characters; FUNC_ITEM1 spawns pickups (forest also has fallback pickup positions when TMX has no item objects).
-- Interactions: touching NPC shows dialog; pickups restore lives; forest->home and home->forest exits by position; collecting gifts and returning to NPC gives win message; death resets to home.
+- Map objects: TMX FUNC_NPC1/FUNC_NPC2 create invisible NPC interaction points; FUNC_ITEM1 spawns pickups; FUNC_ENEMY1 can spawn an enemy. A temporary test enemy is also spawned near player start for verification; forest has one fallback pickup when map objects are absent.
+- Interactions: touching NPC interaction point shows dialog; pickups restore lives; touching enemy damages player (invincibility frames); forest->home and home->forest exits by position; collecting gifts and returning to NPC gives win message; death resets to home.
 - Systems present/used: dialogs bubbles, HUD hearts, collisions, music playback, asserts. Quests/inventory APIs exist but are not central to current flow.
 - Tile/background rendering is static (no tile animation system in engine).
 

@@ -1,4 +1,4 @@
-#ifndef PLAYER_H
+﻿#ifndef PLAYER_H
 #define PLAYER_H
 
 #include "engine.h"
@@ -10,5 +10,6 @@ extern byte playerCurLives;
 void GAME_InitPlayer(int px, int py);
 void GAME_UpdatePlayer(void);
 bool GAME_IsPlayerAlive(void);
+void GAME_DamagePlayer(byte amount);
 
 #endif

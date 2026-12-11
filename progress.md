@@ -26,10 +26,15 @@
   - Importer/util.c: accepts case-insensitive unc, optional FUNC_ prefix, and 
 pc/FUNC_NPC alias (prevents dropped map objects such as NPC markers).
 - Implemented minimal gameplay object/flow improvements:
-  - Game/level.c: spawns NPCs (FUNC_NPC1/2) and item pickups (FUNC_ITEM1) from TMX; adds fallback forest pickups when no item objects exist.
+  - Game/level.c: spawns NPC interaction points (FUNC_NPC1/2) and item pickups (FUNC_ITEM1) from TMX; adds one fallback forest pickup when no item objects exist.
   - Added HUD hearts rendering, pickup collection (life restore), NPC dialog interactions, simple home<->forest exits, win/death loop/reset.
   - Game/main.c: simplified to load data then run level loop.
   - Data/New_Year_Home.tmx: normalized NPC func value to FUNC_NPC1.
+- Fixed visible NPC artifact:
+  - Game/level.c: removed drawn NPC character using player sprites; NPC is now invisible collision/dialog trigger (fixes "hero double/ghost" artifact).
+- Added test enemy for gameplay testing:
+  - Game/level.c: spawns test enemy near player on level start (plus TMX FUNC_ENEMY1 support), patrols via Character_ForwardBackwardMove.
+  - Game/player.h/.c: added GAME_DamagePlayer with invincibility frames and death handling; player starts with 3 lives.
 
 ## Verified
 - Build passes after fixes.
@@ -38,7 +43,8 @@ pc/FUNC_NPC alias (prevents dropped map objects such as NPC markers).
 - Build passes after gameplay/object-flow changes (cmd /c build_next.cmd).
 
 ## Agent Docs
-- Created spec.md, plan.md, progress.md, and eadme_agents.txt.
+- Created spec.md, plan.md, progress.md, and 
+eadme_agents.txt.
 - Rule: after completing any task, update spec.md, plan.md, and progress.md so they stay current.
 
 ## Known Remaining Issues / Gaps
@@ -51,3 +57,6 @@ pc/FUNC_NPC alias (prevents dropped map objects such as NPC markers).
 
 ## Suggested Next Task
 - Add authored TMX transition/goal objects (instead of hardcoded position checks) and wire a minimal quest/inventory interaction in Game/level.c.
+
+## Notes
+- If a real visible NPC is needed later, use a dedicated NPC sprite/data set (not player SwordsmanData) and keep behavior separate from player.

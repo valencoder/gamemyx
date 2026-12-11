@@ -31,9 +31,11 @@ pc alias so TMX objects are not dropped.
 
 ### 4. Gameplay completion (medium priority)
 - [x] Initialize player lives/invincibility on spawn.
-- [x] Implement minimal MapObjectHandler in Game/level.c to spawn NPC/item objects from TMX (with forest fallback pickups).
+- [x] Implement minimal MapObjectHandler in Game/level.c to spawn NPC/item objects from TMX (with one forest fallback pickup).
 - [x] Add basic interaction loop: NPC dialog, pickup collection (hearts/lives), level exits, win/death flow.
-- [ ] Implement enemy/NPC behaviors and interactions beyond static dialog (no enemies authored yet).
+- [x] Remove accidental visible NPC "hero double" artifact (NPCs are interaction points, not drawn characters).
+- [x] Add basic test enemy spawn/movement/damage in forest (temporary: reuses player sprite set).
+- [ ] Replace test enemy with dedicated enemy sprites/logic and authored map placement.
 - [ ] Hook quest/inventory systems into gameplay content (APIs exist, minimal usage now).
 - [ ] Add authored map transition markers/objects instead of position heuristics.
 
