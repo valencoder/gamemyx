@@ -36,6 +36,7 @@ static void OnPlayerCollision(byte tag)
     if (tag >= TAG_COG && tag < TAG_COG + MAX_COGS) {
         byte i = (byte)(tag - TAG_COG);
         if (i < cogCount && cogPresent[i]) {
+            MYX_FillLayer2Rect(cogX[i], cogY[i], 16, 16, MYX_TRANSPARENT_COLOR_INDEX8);
             cogPresent[i] = 0;
             if (playerCurLives < 4)
                 playerCurLives++;
@@ -106,6 +107,7 @@ static void LoadLevelInternal(const MapInfo* map)
     MYX_ResetHUD();
     MYX_SetCollisionCallback(TAG_PLAYER, OnPlayerCollision);
     MYX_RegisterHUD(DrawHearts);
+    MYX_ClearLayer2(MYX_TRANSPARENT_COLOR_INDEX8);
 
     if (map == &map_New_Year_Home_tmx)
         MYX_LoadTileset(InsideTileset, INSIDETILESET_BANK);
@@ -144,6 +146,12 @@ void GAME_LoadLevel(const MapInfo* map)
 static void DrawLevelObjects(void)
 {
     byte i;
+    /* clear only HUD/pickup area to avoid ghosting without full-screen erase */
+    MYX_FillLayer2Rect(0, 0, 40, 24, MYX_TRANSPARENT_COLOR_INDEX8);
+    for (i = 0; i < cogCount; i++) {
+        if (cogPresent[i])
+            MYX_FillLayer2Rect(cogX[i], cogY[i], 16, 16, MYX_TRANSPARENT_COLOR_INDEX8);
+    }
     MYX_DrawHUD();
     for (i = 0; i < cogCount; i++) {
         if (cogPresent[i]) {
@@ -196,6 +204,7 @@ static void HandleNpcTouch(void)
                 "Find hearts in forest.\nThen come back.");
         }
     }
+    MYX_ClearLayer2(MYX_TRANSPARENT_COLOR_INDEX8);
     MYX_WaitKeyReleased();
 }
 
@@ -205,8 +214,8 @@ void GAME_RunLevel(void)
         LoadLevelInternal(currentMap ? currentMap : &map_New_Year_Home_tmx);
         while (GAME_IsPlayerAlive() && !exitToForest && !exitToHome && !levelWon) {
             MYX_BeginFrame();
-            DrawLevelObjects();
             GAME_UpdatePlayer();
+            DrawLevelObjects();
             MYX_EndFrame();
             HandleNpcTouch();
             CheckExits();

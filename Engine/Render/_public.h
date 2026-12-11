@@ -34,6 +34,7 @@ void MYX_SetTilemapPalette(byte index, const void* data, byte count);
 
 void MYX_PutSprite(int x, int y, MYXSprite sprite);
 void MYX_PutSpriteEx(int x, int y, MYXSprite sprite, byte flags);
+void MYX_ClearSprites(void);
 
 void MYX_SetTilemapOffset(byte x, byte y);
 

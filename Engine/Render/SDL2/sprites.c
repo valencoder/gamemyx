@@ -124,6 +124,10 @@ void MYXP_AdvanceSprite(const void** data, byte count)
     }
 }
 
+void MYX_ClearSprites(void)
+{
+}
+
 void MYX_DestroyAllSprites()
 {
     SpriteCount = 0;

@@ -98,6 +98,14 @@ static void AddCollision(Character* c)
         c->collisionW, c->collisionH, c->tag);
 }
 
+static void RedrawAt(Character* c, int oldX, int oldY)
+{
+    if (oldX == c->x && oldY == c->y)
+        return;
+    /* redraw previous frame so moving sprite does not leave a layer2 ghost */
+    MYX_PutAnimSpriteEx(oldX, oldY, c->walk[c->direction], c->walkFlags[c->direction]);
+}
+
 bool Character_FinishedDying(Character* c)
 {
     return (c->state == CHAR_DEAD && c->timer >= DEATH_TIME);

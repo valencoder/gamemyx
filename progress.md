@@ -58,5 +58,9 @@ eadme_agents.txt.
 ## Suggested Next Task
 - Add authored TMX transition/goal objects (instead of hardcoded position checks) and wire a minimal quest/inventory interaction in Game/level.c.
 
+## Current Debug/Fix
+- "4 hearts / enemy as heart" debug artifact: removed enemy debug heart marker and reduced forest fallback pickups to 1.
+- Player gray-square ghost: likely stale hardware sprite attributes/frame-order. Fixes applied: Engine/Render/ZXNext/sprites.c clears unused sprite slots with 5 attribute bytes (was 4) and sets sprite index (NEXT_REG 0x34) before clearing tail; MYX_ClearSprites() clears 128 slots on level load; Game/level.c clears Layer2 each frame and updates/draws player before objects; Game/player.c moves then draws. Build passes; needs CSpect verification.
+
 ## Notes
 - If a real visible NPC is needed later, use a dedicated NPC sprite/data set (not player SwordsmanData) and keep behavior separate from player.

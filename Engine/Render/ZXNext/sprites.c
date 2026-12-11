@@ -10,25 +10,46 @@
 #endif
 
 static byte LastDrawnSpriteCount;
-
 static byte SpriteCount;
 
 void MYXP_BeginSprites()
 {
     MYXP_DrawnSpriteCount = 0;
-    NEXT_SpriteControl = 0;
+    NEXT_SETREG(0x34, 0);
 }
 
 void MYXP_EndSprites()
 {
-    for (byte i = MYXP_DrawnSpriteCount; i < LastDrawnSpriteCount; i++) {
-        NEXT_SpriteAttribute = 0; /* X */
-        NEXT_SpriteAttribute = 0; /* Y */
-        NEXT_SpriteAttribute = 0; /* Attribute 2 */
-        NEXT_SpriteAttribute = 0; /* Attribute 3 */
+    byte i;
+    if (MYXP_DrawnSpriteCount >= LastDrawnSpriteCount) {
+        LastDrawnSpriteCount = MYXP_DrawnSpriteCount;
+        return;
     }
-
+    NEXT_SETREG(0x34, MYXP_DrawnSpriteCount);
+    for (i = MYXP_DrawnSpriteCount; i < LastDrawnSpriteCount; i++) {
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+    }
     LastDrawnSpriteCount = MYXP_DrawnSpriteCount;
+}
+
+void MYX_ClearSprites(void)
+{
+    byte i;
+    MYXP_DrawnSpriteCount = 0;
+    LastDrawnSpriteCount = 0;
+    NEXT_SETREG(0x34, 0);
+    for (i = 0; i < MYX_NEXT_MAX_SPRITES; i++) {
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+        NEXT_SpriteAttribute = 0;
+    }
+    NEXT_SETREG(0x34, 0);
 }
 
 void MYX_PutSprite(int x, int y, MYXSprite sprite)

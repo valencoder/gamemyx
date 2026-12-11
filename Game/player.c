@@ -15,6 +15,9 @@ void GAME_InitPlayer(int px, int py)
 
 void GAME_UpdatePlayer(void)
 {
+    Character_HandleInput(&player);
+    MYX_SetMapVisibleCenter(player.x, player.y);
+
     if (playerInvincible == 0)
         Character_Draw(&player);
     else {
@@ -22,10 +25,6 @@ void GAME_UpdatePlayer(void)
         if ((playerInvincible & 15) < 8)
             Character_Draw(&player);
     }
-
-    Character_HandleInput(&player);
-
-    MYX_SetMapVisibleCenter(player.x, player.y);
 }
 
 bool GAME_IsPlayerAlive(void)
